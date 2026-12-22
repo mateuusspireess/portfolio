@@ -77,7 +77,6 @@ window.WORKS=[
    [["Budweiser", "Budweiser"],"p",[
     ["of_KNOCKOUTSTAGE_32_OFFICIAL", ["Knockout stage · round of 32", "Knockout stage · round of 32"]],
     ["of_KO_-_Argentina_WINS", ["Knockout stage · Argentina avança", "Knockout stage · Argentina advances"]],
-    ["of_FINAL_-_TREE___V3", ["Knockout stage · final", "Knockout stage · final"]],
     ["of_ARGENTINA_ROUTE", ["Argentina’s route to the final", "Argentina’s route to the final"]]
    ]],
   ]},
