@@ -19,7 +19,7 @@ $$('.lg a').forEach(a=>{if(a.dataset.l===(EN?'en':'pt'))a.setAttribute('aria-cur
   const u=new URL(location.href);u.searchParams.set('lang',a.dataset.l);location.replace(u)})});
 
 /* logos das marcas: [arquivo, nome, largura, altura, classe de tamanho] e o ícone de perfil de cada uma */
-const LG=[['flashscore','Flashscore',1053,96,'w'],['onefootball','OneFootball',902,120,'w'],['tpt','The Players’ Tribune',900,57,'xs'],['90min','90min',133,160,'t'],['usmedia','US Media',142,120,'t'],['unica','Tecnologia Única',324,112,'']];
+const LG=[['flashscore','Flashscore',1476,240,'f'],['onefootball','OneFootball',902,120,'w'],['tpt','The Players’ Tribune',900,57,'xs'],['90min','90min',400,480,'t'],['usmedia','US Media',142,120,'t'],['unica','Tecnologia Única',324,112,'']];
 const MARCA={fs:[0,'fs.svg'],tpl:[0,'fs.svg'],of:[1,'of.webp'],tpt:[2,'tpt.webp'],m90:[3,'nm.webp',1],cwc:[3,'nm.webp',1],man:[3,'nm.webp',1]};
 const logo=(m,neg)=>{const [f,a,w,h,c]=LG[MARCA[m][0]];return`<img class="lgo ${c}${neg&&MARCA[m][2]?' neg':''}" src="assets/logos/${f}.webp" alt="${a}" width="${w}" height="${h}">`};
 const icone=m=>`<img src="media/logo/${MARCA[m][1]}" alt="" width="60" height="60">`;
@@ -44,7 +44,7 @@ const bolaEm=(()=>{const g=(1+Math.sqrt(5))/2,F=[],pt=(x,y,z,d)=>{const l=Math.h
 /* destaques: painel na cor da marca, com a logo e as peças; quem tem projeto no Behance abre lá, os outros abrem o case aqui */
 $('#ft').innerHTML=[
  {m:'fs',c:['Data motion e séries com creators','Data motion and creator series'],p:[['fs_DESTAQUE_MESSI','fs_Haaland_x_CR7_-_City_x_United_01-CAPA','fs_m03_flaflu'],['!OUT_BolaDeOuro_Messi_x_CR7','fs_Gabriel_Jesus_-_9_do_Barcelona','fs_Grid-9_-_Gols_por_Sele_es_01'],['fs_Lamine_Yamal_e_Raphinha_-_Barcelona_e_Sele_o','fs_Finais_da_CDB_FINAL_CDB-1','fs_m03_ga67']]},
- {m:'of',c:['Budweiser e Michelob Ultra na Copa 2026','Budweiser and Michelob Ultra at the 2026 World Cup'],p:[['of_MESSI_-_TRIPLE_CROWN_IN_FWC','of_England_TopScorers-KANE','of_SPOTM_5x-MESSI','of_KNOCKOUTSTAGE_32_OFFICIAL'],['of_KO_-_Argentina_WINS','of_TRIPLE_SPOTM_-_VINI_JR','of_ARGENTINA_ROUTE','of_PIck_your_seat_WC26']]},
+ {m:'of',c:['Budweiser e Michelob Ultra na Copa 2026','Budweiser and Michelob Ultra at the 2026 World Cup'],p:[['of_MESSI_-_TRIPLE_CROWN_IN_FWC','of_SCORED_IN_EVERY_GS_MATCH','of_SPOTM_5x-MESSI','of_KNOCKOUTSTAGE_32_OFFICIAL'],['of_KO_-_Argentina_WINS','of_TRIPLE_SPOTM_-_VINI_JR','of_ARGENTINA_ROUTE','of_PIck_your_seat_WC26']]},
  {m:'m90',c:['Key visuals e manipulação de imagem','Key visuals and image manipulation'],u:by.man.b,p:[['man06','sm46','man01','man02'],['man09','man10','man04','man00']]}
 ].map((p,k)=>`<a class="card ${p.m}${k?'':' big'}" data-m="${p.m}" href="${p.u||'#case-'+p.m}"${p.u?' target="_blank" rel="noopener"':''}><div class="tx">${logo(p.m,1)}<h3 class="x">${L(p.c)}</h3><span class="go">${p.u?T('Ver no Behance','See on Behance'):T('Abrir case','Open case')} ${sv(ARR,20)}</span></div><div class="co" aria-hidden="true">${p.p.map(c=>`<span>${c.map(f=>f[0]==='!'?`<video class="v" muted loop playsinline preload="none" poster="media/vid/${f.slice(1)}.jpg" data-src="media/vid/${f.slice(1)}.mp4"></video>`:`<img src="assets/th/${f}.webp" alt="" loading="lazy" width="540" height="675">`).join('')}</span>`).join('')}</div></a>`).join('');
 /* as colunas correm em sentidos opostos com a rolagem, e o vídeo só carrega quando aparece */
@@ -62,8 +62,8 @@ const proj=(u,v)=>{const w=1+.42*(1-v);return[50+(u-.5)*98/w,-178+(94+178)/w,1/w
 const POS=[[.5,.09],[.2,.37],[.8,.37],[.13,.7],[.5,.63],[.87,.7],[.5,.985]].map(([u,v])=>proj(u,v));
 {const P=(...a)=>'M'+a.map(([u,v])=>{const p=proj(u,v);return p[0].toFixed(2)+' '+p[1].toFixed(2)}).join('L'),Z=(u0,v0,u1,v1)=>P([u0,v0],[u1,v0],[u1,v1],[u0,v1])+'Z',c=[];
  for(let i=0;i<=48;i++){const t=i/48*Math.PI*2;c.push([.5+.15*Math.cos(t),.5+.125*Math.sin(t)])}
- $('#gram').innerHTML=`<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2540"/><stop offset="1" stop-color="#3f3563"/></linearGradient></defs><path d="${Z(0,0,1,1)}" fill="url(#gg)"/>${[0,2,4,6,8].map(k=>`<path d="${Z(0,k/10,1,k/10+.1)}" fill="#fff" opacity=".035"/>`).join('')}<path d="${Z(.035,.03,.965,.97)+P([.035,.5],[.965,.5])+Z(.25,.03,.75,.17)+Z(.25,.83,.75,.97)+Z(.38,.03,.62,.08)+Z(.38,.92,.62,.97)+P(...c)}" fill="none" stroke="#f2ebdd" stroke-opacity=".42" stroke-width=".35"/><path class="passe" id="passe"/>`}
-campo.insertAdjacentHTML('beforeend',WORKS.map((w,i)=>`<button type="button" class="jg" data-i="${i}" style="left:${POS[i][0]}%;top:${POS[i][1]/.98}%;--s:${POS[i][2].toFixed(3)};--z:${Math.round(POS[i][1])}"><span class="fo"><img src="${FOTO[i]}" alt="" loading="lazy" width="270" height="338"><span class="ic">${icone(w.m)}</span></span><span class="no">${esc(L(NOME[i]))}</span></button>`).join(''));
+ $('#gram').innerHTML=`<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241e38"/><stop offset="1" stop-color="#4b3f7d"/></linearGradient></defs><path d="M${proj(0,1)[0]} ${proj(0,1)[1]}H${proj(1,1)[0]}l-.7 3.4H${proj(0,1)[0]+.7}Z" fill="#1c1730"/><path d="${Z(0,0,1,1)}" fill="url(#gg)"/>${[0,2,4,6,8].map(k=>`<path d="${Z(0,k/10,1,k/10+.1)}" fill="#fff" opacity=".035"/>`).join('')}<path d="${Z(.035,.03,.965,.97)+P([.035,.5],[.965,.5])+Z(.25,.03,.75,.17)+Z(.25,.83,.75,.97)+Z(.38,.03,.62,.08)+Z(.38,.92,.62,.97)+P(...c)}" fill="none" stroke="#f2ebdd" stroke-opacity=".42" stroke-width=".35"/><path class="passe" id="passe"/>`}
+campo.insertAdjacentHTML('beforeend',WORKS.map((w,i)=>`<button type="button" class="jg" data-i="${i}" style="left:${POS[i][0]}%;top:${POS[i][1]/.98}%;--s:${POS[i][2].toFixed(3)};--z:${Math.round(POS[i][1])}"><span class="fo"><img src="${FOTO[i]}" alt="" loading="lazy" width="270" height="338"></span><span class="no"><span class="ic">${icone(w.m)}</span>${esc(L(NOME[i]))}</span></button>`).join(''));
 {const c=document.createElement('canvas');c.width=c.height=96;bolaEm(c,.5,.4);$('#bola').innerHTML=`<img src="${c.toDataURL()}" alt="">`}
 /* até 6 peças por projeto, passando por todas as galerias; os vídeos em loco são pesados e entram só com a capa */
 const pecas=w=>{const n=w.g.length>1?2:6;return w.g.flatMap(([,k,l])=>(w.m==='tpl'?[...l].reverse():l).slice(0,n).map(x=>{
@@ -72,7 +72,7 @@ const pecas=w=>{const n=w.g.length>1?2:6;return w.g.flatMap(([,k,l])=>(w.m==='tp
 let sel=-1,pc=[],si=0,p=0,vid=null,near=false,hold=false,stop=red;
 const ICO={pause:'M8 5v14M16 5v14',play:'M8 5l11 7-11 7z'};
 const btnPP=()=>{$('#pp').innerHTML=sv(stop?ICO.play:ICO.pause,20);$('#pp').setAttribute('aria-label',stop?T('Tocar stories','Play stories'):T('Pausar stories','Pause stories'))};
-const cena=()=>{if(!near||!pc.length)return;const s=pc[si];p=0;if(vid){vid.pause();vid.removeAttribute('src');vid.load();vid=null}
+const cena=()=>{if(!near||!pc.length)return;const s=pc[si];p=0;$('#cp').textContent=s.alt;if(vid){vid.pause();vid.removeAttribute('src');vid.load();vid=null}
  story.innerHTML=`<img class="bg" src="${s.img}" alt=""><img class="fg" src="${s.img}" alt="${esc(s.alt)}">`;
  if(s.vid&&!stop){vid=document.createElement('video');vid.className='fg';vid.muted=vid.playsInline=true;vid.setAttribute('playsinline','');vid.poster=s.img;vid.src=s.vid;story.append(vid);vid.play().catch(()=>{})}
  story.classList.remove('nova');void story.offsetWidth;story.classList.add('nova');
@@ -82,7 +82,7 @@ const pick=(i,falar=true)=>{i=(i+N)%N;const de=sel;sel=i;const w=WORKS[i];
  $$('.jg').forEach((b,k)=>b.setAttribute('aria-current',k===i));
  $('#idx').innerHTML=`<b>${i+1}</b> / ${N}`;$('#sg').innerHTML=logo(w.m);$('#fi').innerHTML=icone(w.m);$('#st').textContent=L(w.t);$('#st').className=['fs','tpt','m90'].includes(w.m)?'sr':'x';$('#sc').textContent=L(w.c);$('#fn').textContent=L(NOME[i]);
  $('#sl').innerHTML=`<a class="btn" href="#case-${w.m}">${T('Ver case completo','See full case')} ${sv(ARR,20)}</a>`+(w.b?`<a class="btn o" href="${w.b}" target="_blank" rel="noopener">Behance</a>`:'');
- const [x,y,s]=POS[i],bola=$('#bola'),lado=innerWidth<=720?12.5:10.5;bola.style.left=x+lado*s*(x>70?-1:1)+'%';bola.style.top=(y-1)/.98+'%';
+ const [x,y,s]=POS[i],bola=$('#bola'),lado=innerWidth<=720?15.5:15;bola.style.left=x+lado*s*(x>70?-1:1)+'%';bola.style.top=(y-9)/.98+'%';
  if(de>=0){const a=POS[de];$('#passe').setAttribute('d',`M${a[0]} ${a[1]}Q${(a[0]+x)/2} ${(a[1]+y)/2-7} ${x} ${y}`)}
  if(falar)$('#live').textContent=L(w.t);
  pc=pecas(w);si=0;$('#bars').innerHTML=pc.map(()=>'<i></i>').join('');cena()};
@@ -118,7 +118,7 @@ $('#pp').addEventListener('click',()=>{stop=!stop;btnPP();if(stop){vid&&vid.paus
   return kind==='i'?`<a href="https://www.instagram.com/reel/${f}/" target="_blank" rel="noopener"><img src="media/web/ig_${f}.webp" alt="" loading="lazy" width="360" height="640">${tx} · Instagram ↗</small></a>`
    :`<div><video src="media/vid/${f}.mp4" poster="media/vid/${f}.jpg" controls playsinline preload="none" width="360" height="640" aria-label="${esc(L(t))}"></video>${tx}</small></div>`};
  const render=w=>{box.dataset.m=w.m;
-  cb.innerHTML=`<article class="cw"><header class="ch${['fs','tpt','m90'].includes(w.m)?' so':''}">${logo(w.m,1)}<h2 class="${['fs','tpt','m90'].includes(w.m)?'sr':'x'}" id="ch">${esc(L(w.t))}</h2><p>${esc(L(w.c))}</p></header><div class="ci"><div><p>${esc(L(w.d))}</p>${w.b?`<a class="btn" href="${w.b}" target="_blank" rel="noopener">${T('Ver no Behance','See on Behance')} ${sv(EXT,18)}</a>`:''}</div><dl>${w.s.map(([a,b])=>`<div><dt>${esc(L(a))}</dt><dd>${esc(L(b))}</dd></div>`).join('')}</dl></div>${w.g.map(([t,k,l])=>`<h3 class="x">${esc(L(t))}</h3><div class="gp${k==='v'?' gv':''}">${l.map(x=>item(k,x)).join('')}</div>`).join('')}</article>`;
+  cb.innerHTML=`<article class="cw"><header class="ch${['fs','tpt','m90'].includes(w.m)?' so':''}">${logo(w.m,1)}<h2 class="${['fs','tpt','m90'].includes(w.m)?'sr':'x'}" id="ch">${esc(L(w.t))}</h2><p>${esc(L(w.c)).replace(/ · /g,'\u00a0· ')}</p></header><div class="ci"><div><p>${esc(L(w.d))}</p>${w.b?`<a class="btn" href="${w.b}" target="_blank" rel="noopener">${T('Ver no Behance','See on Behance')} ${sv(EXT,18)}</a>`:''}</div><dl>${w.s.map(([a,b])=>`<div><dt>${esc(L(a))}</dt><dd>${esc(L(b))}</dd></div>`).join('')}</dl></div>${w.g.map(([t,k,l])=>`<h3 class="x">${esc(L(t))}</h3><div class="gp${k==='v'?' gv':''}">${l.map(x=>item(k,x)).join('')}</div>`).join('')}</article>`;
   cb.scrollTop=0};
  const route=()=>{const m=/^#case-([a-z0-9]+)$/.exec(location.hash),w=m&&by[m[1]];
   if(w){if(!open){last=document.activeElement;y=scrollY}if(open!==w.m)render(w);open=w.m;
