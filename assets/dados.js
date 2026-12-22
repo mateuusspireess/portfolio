@@ -71,7 +71,6 @@ window.WORKS=[
     ["of_MESSI_-_TRIPLE_CROWN_IN_FWC", ["Messi · Triple Crown na Copa", "Messi · World Cup Triple Crown"]],
     ["of_7_GAMES_IN_ROW_-_MESSI_G_A_IN_WC", ["Goal contributions in a row", "Goal contributions in a row"]],
     ["of_SCORED_IN_EVERY_GS_MATCH", ["Scored in every group stage match", "Scored in every group stage match"]],
-    ["of_England_TopScorers-KANE", ["England top scorers · Kane", "England top scorers · Kane"]],
     ["of_PIck_your_seat_WC26", ["Pick your seat", "Pick your seat"]],
     ["of_H2H_-_England_x_Argentina_in_WC_matches", ["England vs Argentina · H2H", "England vs Argentina · H2H"]]
    ]],
