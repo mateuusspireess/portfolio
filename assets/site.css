@@ -46,7 +46,7 @@ h2.x{font-size:clamp(38px,6.4vw,108px)}
 @keyframes cabeca{30%{transform:translateY(5%) rotate(-7deg) scale(1.03,.95)}}
 .sb{position:absolute;left:0;top:0;width:84px;height:26px;margin:-13px 0 0 -42px;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.6),transparent);pointer-events:none;z-index:4}
 .ball{position:absolute;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;z-index:5;pointer-events:none;will-change:transform}
-.shout{position:absolute;inset:0 0 148px;display:grid;place-items:center;z-index:6;pointer-events:none;font-size:14.4vw;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;visibility:hidden;text-shadow:0 14px 70px rgb(17 15 21/.75)}
+.shout{position:absolute;inset:0 0 148px;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;font-size:14.4vw;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;visibility:hidden;text-shadow:0 14px 70px rgb(17 15 21/.75)}
 .shout.go{visibility:visible;animation:some .3s 1.15s forwards}.shout i{display:inline-block;font-style:normal;animation:letra .55s calc(var(--i)*38ms) var(--mola) backwards}
 @keyframes letra{from{transform:translateY(45%) scaleY(.3);opacity:0}}@keyframes some{to{opacity:0;transform:translateY(-14px)}}
 .pe{position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:146px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:32px;pointer-events:none}.pe>*{pointer-events:auto}
