@@ -132,7 +132,7 @@ h2.x{font-size:clamp(38px,6.4vw,108px)}
 .tk :focus-visible{outline-color:var(--tinta)}
 .tb{border-left:3px dashed var(--lil);display:flex;flex-direction:column;overflow:hidden;background:var(--creme)}
 .tb img{flex:1;min-height:0;width:100%;height:0;object-fit:contain;object-position:50% 100%;padding:36px 26px 0}
-.tb dl{margin:0;padding:16px 26px 22px;display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--tinta)}.tb dt{font-size:14px}.tb dd{margin:0;font-size:30px;white-space:nowrap}
+.tb dl{margin:0;padding:16px 26px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;border-top:2px solid var(--tinta)}.tb dt{font-size:14px}.tb dd{white-space:nowrap}.tb dd{margin:0;font-size:30px;white-space:nowrap}
 footer{padding:26px var(--pad) 36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px;color:var(--mute)}
 
 /* cases */
